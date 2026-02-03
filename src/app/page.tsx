@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactElement } from "react";
 import styles from "./page.module.css";
 import {
   createInitialState,
@@ -103,7 +104,7 @@ export default function Home() {
   const foodKey = `${state.food.x},${state.food.y}`;
 
   const cells = useMemo(() => {
-    const items: JSX.Element[] = [];
+    const items: ReactElement[] = [];
     for (let i = 0; i < cellCount; i += 1) {
       const x = i % state.gridSize;
       const y = Math.floor(i / state.gridSize);
