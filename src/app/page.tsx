@@ -7,6 +7,8 @@ import {
   setDirection,
   stepGame,
   togglePause,
+  createSeededRng,
+  DEFAULT_GRID_SIZE,
   Direction,
 } from "@/lib/snake";
 
@@ -20,7 +22,9 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 export default function Home() {
-  const [state, setState] = useState(() => createInitialState());
+  const [state, setState] = useState(() =>
+    createInitialState(DEFAULT_GRID_SIZE, createSeededRng(7))
+  );
 
   const handleRestart = useCallback(() => {
     setState(createInitialState());
